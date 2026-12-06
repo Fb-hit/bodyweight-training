@@ -229,6 +229,33 @@ Page({
   if(this.commit({...this.state,shift:t.dateKey(date)})){this.sync();wx.showToast({title:'下一节已顺延',icon:'none'});}
  },
  filter(e){this.setData({filter:e.currentTarget.dataset.group});this.sync();},
+ editPlanMove(e){
+  const slot=Number(e.currentTarget.dataset.slot);
+  const settings=this.state.settings||t.defaults;
+  const item=t.makeItems(settings,this.state.choices)[slot];
+  if(this.data.screen!=='plan'||!item)return;
+  const choices=t.exercises.filter(exercise=>exercise.group===item.group).map(exercise=>({
+   ...describe(exercise),selected:exercise.id===item.id
+  }));
+  this.setData({sheet:{type:'planReplace',title:'选择'+item.group+'类动作',slot,choices}});
+ },
+ choosePlanMove(e){
+  const sheet=this.data.sheet;
+  if(this.data.screen!=='plan'||sheet?.type!=='planReplace')return;
+  const exercise=t.byId(e.currentTarget.dataset.id);
+  const settings=this.state.settings||t.defaults;
+  const item=t.makeItems(settings,this.state.choices)[sheet.slot];
+  if(!item||!exercise||item.group!==exercise.group||
+   !sheet.choices.some(choice=>choice.id===exercise.id))return;
+  const next={...this.state,
+   settings:{...settings,...(exercise.group==='拉'?{gear:exercise.gear}:{})},
+   choices:{...this.state.choices,[item.group]:exercise.id}
+  };
+  if(this.commit(next)){
+   this.sync({sheet:null});
+   wx.showToast({title:'计划已保存',icon:'success'});
+  }
+ },
  start(e){
   const s=this.state,core=e.currentTarget.dataset.core==='yes';
   if(!s.draft){

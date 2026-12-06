@@ -168,6 +168,49 @@ button.round { width: 83rpx !important; }
 .exercise-name { font-size: 27rpx; line-height: 1.3; }
 .exercise-caption .note { margin-top: 4rpx; font-size: 23rpx; }
 
+.plan-moves { margin-top: 14rpx; }
+.plan-move { display: flex; align-items: center; gap: 8rpx; padding: 6rpx 12rpx 6rpx 16rpx; }
+.plan-move + .plan-move { border-top: 1px solid var(--line); }
+.plan-move-info {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  flex: 1;
+  width: 0 !important;
+  min-height: 102rpx;
+  padding: 10rpx 0;
+  text-align: left;
+}
+.plan-move-info .grow { font-size: 28rpx; }
+.plan-select {
+  flex: none;
+  width: 132rpx !important;
+  min-height: 44px;
+  border-radius: 18rpx;
+  color: var(--blue);
+  background: rgba(224,235,255,.72);
+  font-size: 25rpx;
+  font-weight: 650;
+}
+.plan-picker-note { margin: 12rpx 0; }
+.plan-option {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  width: 100% !important;
+  min-height: 112rpx;
+  margin-top: 12rpx;
+  padding: 12rpx;
+  border: 1px solid var(--line);
+  border-radius: 22rpx;
+  background: rgba(255,255,255,.82);
+  text-align: left;
+  font-size: 28rpx;
+}
+.plan-option-selected { border-color: var(--blue); background: #e6efff; }
+.plan-option-art { flex: none; width: 120rpx; height: 85rpx; }
+.plan-option-state { flex: none; color: var(--blue); font-size: 24rpx; font-weight: 700; }
+
 .tabs {
   position: fixed;
   z-index: 3;

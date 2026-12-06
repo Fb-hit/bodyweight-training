@@ -49,7 +49,17 @@
   <view class="h1">我的计划</view>
   <view class="mint"><view class="h2">{{planTitle}}</view><view>{{settings.goal}} · 每周 {{settings.days}} 次 · {{settings.gear}}</view><view class="note">本周主课 {{weekDone}} / {{settings.days}} 次</view></view>
   <view class="section"><view class="h2">主训练</view><button class="link" bindtap="nav" data-screen="setup">调整计划</button></view>
-  <button wx:for="{{main}}" wx:key="slot" class="row" bindtap="showArt" data-id="{{item.id}}"><text class="number">{{item.number}}</text><view class="grow">{{item.name}}<view class="note muted">{{item.gear}}</view></view><text wx:if="{{item.id}}">›</text></button>
+  <view class="note">点「选择动作」调整对应动作，选择后自动保存。</view>
+  <view wx:if="{{ongoing}}" class="note">本次训练已开始，计划调整将在下次训练生效。</view>
+  <view class="grouped-list plan-moves">
+   <view wx:for="{{main}}" wx:key="slot" class="plan-move">
+    <button class="plan-move-info" bindtap="showArt" data-id="{{item.id}}" aria-label="{{item.name + '，查看动作说明'}}">
+     <text class="number">{{item.group}}</text>
+     <view class="grow">{{item.name}}<view class="note muted">{{item.gear}}</view></view>
+    </button>
+    <button class="plan-select" bindtap="editPlanMove" data-slot="{{item.slot}}">选择动作</button>
+   </view>
+  </view>
   <view class="section"><view class="h2">核心加练</view><button class="link" bindtap="toggleCore">{{settings.core ? '已开启 · 关闭' : '开启'}}</button></view>
   <view class="note muted">简化死虫与膝支撑侧桥，单独记录。</view><button class="outline" bindtap="shift">顺延到明天</button>
  </view>
@@ -232,6 +242,15 @@
    </view><view class="cues"><view>• {{sheet.exercise.cue1}}</view><view>• {{sheet.exercise.cue2}}</view></view>
   </block>
   <block wx:elif="{{sheet.type === 'moves'}}"><view class="muted note">点选动作查看记录或返回补做。</view><button wx:for="{{moves}}" wx:key="slot" class="outline" bindtap="goMove" data-index="{{item.index}}">{{item.number}}. {{item.name}}<view class="note muted">{{item.status}}</view></button></block>
+  <block wx:elif="{{sheet.type === 'planReplace'}}">
+   <view class="note plan-picker-note">选择后保存到计划。请确认具备动作所需器材。</view>
+   <view wx:if="{{sheet.choices.length === 1}}" class="note">动作库中该类别目前只有这一个动作。</view>
+   <button wx:for="{{sheet.choices}}" wx:key="id" class="plan-option {{item.selected ? 'plan-option-selected' : ''}}" bindtap="choosePlanMove" data-id="{{item.id}}" aria-pressed="{{item.selected}}">
+    <image class="plan-option-art" src="{{item.frames[0].src}}" mode="aspectFit" aria-hidden="true" />
+    <view class="grow">{{item.name}}<view class="note">{{item.gear}}</view></view>
+    <text class="plan-option-state">{{item.selected ? '已选' : '选用'}}</text>
+   </button>
+  </block>
   <block wx:elif="{{sheet.type === 'replace'}}"><view wx:if="{{!sheet.choices.length}}" class="muted note">当前没有匹配的替代动作。</view><button wx:for="{{sheet.choices}}" wx:key="id" class="outline" bindtap="choose" data-id="{{item.id}}">{{item.name}} · {{item.gear}}</button></block>
   <view wx:elif="{{sheet.type === 'gap'}}" class="muted note">有适用的弹力带或稳固的训练低杠后，可以在计划中补充水平拉。</view>
   <button class="link close" bindtap="closeSheet">关闭</button>
